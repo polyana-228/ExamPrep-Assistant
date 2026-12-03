@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Модуль 1. Тайм-менеджмент и контроль задач</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f5f7;
+            margin: 0;
+            padding: 24px;
+            color: #222;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto 20px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .btn-back {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 7px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #333;
+            font-size: 13px;
+        }
+
+            .btn-back:hover {
+                background: #eee;
+            }
+
+        h1 {
+            font-size: 20px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .meta {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            width: 33%;
+            transition: width 0.25s;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        input[type="text"], select {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+            .btn-primary:hover {
+                background: #1d4ed8;
+            }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-text.done {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .task-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 8px;
+            color: #666;
+        }
+
+            .task-actions button:hover {
+                color: #111;
+                text-decoration: underline;
+            }
+
+        .reminder-card {
+            background: #fef9c3;
+            border: 1px solid #fde047;
+            color: #713f12;
+            padding: 10px 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+            .reminder-card button {
+                background: none;
+                border: none;
+                cursor: pointer;
+                color: #713f12;
+                font-size: 12px;
+            }
+
+        .label-small {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <a href="menu.html" class="btn-back">← На главную</a>
+            <h1>Модуль 1. Тайм-менеджмент и контроль задач</h1>
+        </div>
+        <div class="meta">Участник 1</div>S
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">Ежедневный план подготовки</div>
+
+            <div class="progress-info">
+                <span>Прогресс выполнения</span>
+                <span id="progressText">33% (1 из 3)</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Новая задача...">
+                <button class="btn-primary" onclick="addTask()">Добавить</button>
+            </div>
+
+            <div id="taskList"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Превентивные напоминания</div>
+
+            <span class="label-small">Добавить напоминание по ситуации:</span>
+            <div class="input-group">
+                <select id="presetSelect">
+                    <option value="Возьмите зачетную книжку и студенческий билет">Перед выходом на экзамен</option>
+                    <option value="Подготовьте распечатанный отчет по ЛР №12">Перед сдачей лабораторной</option>
+                    <option value="Запишите список вопросов преподавателю">Перед консультацией</option>
+                </select>
+                <button class="btn-secondary" onclick="addPresetReminder()">Добавить</button>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="customReminderInput" placeholder="Или введите свое напоминание...">
+                <button class="btn-secondary" onclick="addCustomReminder()">ОК</button>
+            </div>
+
+            <div id="reminderList"></div>
+        </div>
+    </div>
+
+    <script>
+            let tasks = [
+                { text: "Повторить теорию по АЛОВС", done: true },
+                { text: "сделать ОАиП", done: false },
+                { text: "написать типовой расчет по ЛинАлу", done: false }
+            ];
+
+            let reminders = [
+                "Возьмите зачетную книжку и студенческий билет",
+                "Подготовить отчет по ЛР №12"
+            ];
+
+            function renderTasks() {
+                const list = document.getElementById('taskList');
+                list.innerHTML = '';
+                let doneCount = 0;
+
+                tasks.forEach((t, i) => {
+                    if (t.done) doneCount++;
+                    list.innerHTML += `
+                        <div class="task-item">
+                            <div class="task-left">
+                                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${i})">
+                                <span class="task-text ${t.done ? 'done' : ''}">${t.text}</span>
+                            </div>
+                            <div class="task-actions">
+                                <button onclick="editTask(${i})">Изменить</button>
+                                <button onclick="deleteTask(${i})">Удалить</button>
+                            </div>
+                        </div>`;
+                });
+
+                const total = tasks.length;
+                const pct = total ? Math.round((doneCount / total) * 100) : 0;
+                document.getElementById('progressText').innerText = `${pct}% (${doneCount} из ${total})`;
+                document.getElementById('progressFill').style.width = `${pct}%`;
+            }
+
+            function addTask() {
+                const inp = document.getElementById('taskInput');
+                if (inp.value.trim()) {
+                    tasks.push({ text: inp.value.trim(), done: false });
+                    inp.value = '';
+                    renderTasks();
+                }
+            }
+
+            function toggleTask(i) { tasks[i].done = !tasks[i].done; renderTasks(); }
+            function deleteTask(i) { tasks.splice(i, 1); renderTasks(); }
+            function editTask(i) {
+                const newText = prompt("Изменить задачу:", tasks[i].text);
+                if (newText && newText.trim()) { tasks[i].text = newText.trim(); renderTasks(); }
+            }
+
+            function renderReminders() {
+                const list = document.getElementById('reminderList');
+                list.innerHTML = '';
+                reminders.forEach((r, i) => {
+                    list.innerHTML += `
+                        <div class="reminder-card">
+                            <span>${r}</span>
+                            <button onclick="deleteReminder(${i})">Убрать</button>
+                        </div>`;
+                });
+            }
+
+            function addPresetReminder() {
+                reminders.push(document.getElementById('presetSelect').value);
+                renderReminders();
+            }
+
+            function addCustomReminder() {
+                const inp = document.getElementById('customReminderInput');
+                if (inp.value.trim()) {
+                    reminders.push(inp.value.trim());
+                    inp.value = '';
+                    renderReminders();
+                }
+            }
+
+            function deleteReminder(i) { reminders.splice(i, 1); renderReminders(); }
+
+            renderTasks();
+            renderReminders();
+    </script>
+
+</body>
+</html>

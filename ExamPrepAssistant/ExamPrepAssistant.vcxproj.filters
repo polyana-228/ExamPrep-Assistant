@@ -45,4 +45,8 @@
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="module1.html" />
+    <None Include="menu.html" />
+  </ItemGroup>
 </Project>
