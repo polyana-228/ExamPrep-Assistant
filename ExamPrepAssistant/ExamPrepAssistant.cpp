@@ -8,24 +8,29 @@
 
 std::string aside(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos, char module) {
     window.clear(sf::Color(243, 244, 246)); // Заполняем окно цветом
-
-    sf::RectangleShape aside({ 1920 / 4, 1080 }); // Фон aside
+    sf::Color hover_color(245, 245, 245);
+    
+    // Aside
+    sf::RectangleShape aside({ 384, 1080 });
     aside.setFillColor(sf::Color::White);
 
-    sf::Text aside_header(font); // Название программы
+    // Задачи и напоминания
+    sf::Text aside_header(font);
     aside_header.setString(L"ExamPrep Assistant");
     aside_header.setCharacterSize(24);
     aside_header.setStyle(sf::Text::Bold);
     aside_header.setFillColor(sf::Color::Black);
     aside_header.setPosition({ 10.f, 10.f });
 
-    sf::Text aside_sub_header(font); // Подзаголовок к названию
+    // Задачи и напоминания
+    sf::Text aside_sub_header(font);
     aside_sub_header.setString(L"Органайзер подготовки к сессии");
     aside_sub_header.setCharacterSize(18);
     aside_sub_header.setFillColor(sf::Color(175, 160, 158));
     aside_sub_header.setPosition({ 10.f, 50.f });
 
-    sf::RectangleShape hover({ 1920 / 4.f, 48.f }); // Выделяем нужный модуль в aside
+    // Задачи и напоминания
+    sf::RectangleShape hover({ 384, 48.f });
     switch(module){
     case 0:
         hover.setPosition({ 0, 100.f });
@@ -45,53 +50,63 @@ std::string aside(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_
     }
     hover.setFillColor(sf::Color(229, 231, 235));
 
-    sf::Text module0(font); // Обзор дня
+    // Задачи и напоминания
+    sf::Text module0(font);
     module0.setString(L"Обзор дня");
     module0.setCharacterSize(18);
     module0.setFillColor(sf::Color::Black);
-    module0.setStyle(sf::Text::Bold);
+    if(module == 0) module0.setStyle(sf::Text::Bold);
     module0.setPosition({ 10.f, 112.f });
-    sf::RectangleShape module0_button({ 1920 / 4.f, 48.f });
+    sf::RectangleShape module0_button({ 384, 48.f });
     module0_button.setPosition({ 0, 100.f });
-    module0_button.setFillColor(sf::Color(245, 245, 245));
+    module0_button.setFillColor(hover_color);
 
-    sf::Text module1(font); // Задачи и напоминания
+    // Задачи и напоминания
+    sf::Text module1(font);
     module1.setString(L"Задачи и напоминания");
     module1.setCharacterSize(18);
     module1.setFillColor(sf::Color::Black);
+    if (module == 1) module1.setStyle(sf::Text::Bold);
     module1.setPosition({ 10.f, 170.f });
-    sf::RectangleShape module1_button({ 1920 / 4.f, 48.f });
+    sf::RectangleShape module1_button({ 384, 48.f });
     module1_button.setPosition({ 0, 158.f });
-    module1_button.setFillColor(sf::Color(245, 245, 245));
+    module1_button.setFillColor(hover_color);
 
-    sf::Text module2(font); // Календарь и таймер
+    // Календарь и таймер
+    sf::Text module2(font);
     module2.setString(L"Календарь и таймер");
     module2.setCharacterSize(18);
     module2.setFillColor(sf::Color::Black);
+    if (module == 2) module2.setStyle(sf::Text::Bold);
     module2.setPosition({ 10.f, 228.f });
-    sf::RectangleShape module2_button({ 1920 / 4.f, 48.f });
+    sf::RectangleShape module2_button({ 384, 48.f });
     module2_button.setPosition({ 0, 216.f });
-    module2_button.setFillColor(sf::Color(245, 245, 245));
+    module2_button.setFillColor(hover_color);
 
-    sf::Text module3(font); // Расписание и группа
+    // Расписание и группа
+    sf::Text module3(font);
     module3.setString(L"Расписание и группа");
     module3.setCharacterSize(18);
     module3.setFillColor(sf::Color::Black);
+    if (module == 3) module3.setStyle(sf::Text::Bold);
     module3.setPosition({ 10.f, 286.f });
-    sf::RectangleShape module3_button({ 1920 / 4.f, 48.f });
+    sf::RectangleShape module3_button({ 384, 48.f });
     module3_button.setPosition({ 0, 274.f });
-    module3_button.setFillColor(sf::Color(245, 245, 245));
+    module3_button.setFillColor(hover_color);
 
-    sf::Text module4(font); // Конспекты и конвертер
+    // Конспекты и конвертер
+    sf::Text module4(font);
     module4.setString(L"Конспекты и конвертер");
     module4.setCharacterSize(18);
     module4.setFillColor(sf::Color::Black);
+    if (module == 4) module4.setStyle(sf::Text::Bold);
     module4.setPosition({ 10.f, 344.f });
-    sf::RectangleShape module4_button({ 1920 / 4.f, 48.f });
+    sf::RectangleShape module4_button({ 384, 48.f });
     module4_button.setPosition({ 0, 332.f });
-    module4_button.setFillColor(sf::Color(245, 245, 245));
-
-    sf::Text info(font); //Инфо
+    module4_button.setFillColor(hover_color);
+    
+    //Инфо
+    sf::Text info(font);
     info.setString(L"Учебный семестр 2026/2027\nГруппа ПИ-8\tЛР №12");
     info.setCharacterSize(12);
     info.setFillColor(sf::Color(100, 100, 100));
@@ -123,6 +138,42 @@ std::string aside(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_
     else return "";
 }
 
+void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
+    // Заголовок
+    sf::Text header(font);
+    header.setString(L"Обзор дня");
+    header.setCharacterSize(36);
+    header.setStyle(sf::Text::Bold);
+    header.setFillColor(sf::Color::Black);
+    header.setPosition({ 450, 40 });
+
+    // Фон 1 мини-модуля
+    sf::RectangleShape mini_module1({ 640, 360 });
+    mini_module1.setFillColor(sf::Color::White);
+    mini_module1.setPosition({ 440, 110 });
+
+    // Фон 2 мини-модуля
+    sf::RectangleShape mini_module2({ 640, 360 });
+    mini_module2.setFillColor(sf::Color::White);
+    mini_module2.setPosition({ 1120, 110 });
+
+    // Фон 3 мини-модуля
+    sf::RectangleShape mini_module3({ 640, 360 }); 
+    mini_module3.setFillColor(sf::Color::White);
+    mini_module3.setPosition({ 440, 510 });
+
+    // Фон 4 мини-модуля
+    sf::RectangleShape mini_module4({ 640, 360 });
+    mini_module4.setFillColor(sf::Color::White);
+    mini_module4.setPosition({ 1120, 510 });
+
+    window.draw(header);
+    window.draw(mini_module1);
+    window.draw(mini_module2);
+    window.draw(mini_module3);
+    window.draw(mini_module4);
+}
+
 int main() {
     char module = 0; // Переменная, где хранится модуль, где мы находимся 0 - меню, остальные по порядку (char выбран для экономии памяти)
     sf::Vector2u window_size = { 1920, 1080 }; // Установка стандартных размеров окна
@@ -131,6 +182,7 @@ int main() {
     sf::Font font("segoeui.ttf"); // Инициализация шрифта
 
     std::string button_name = ""; // Мы будем проверять нажата ли n-ная по имени кнопки
+
 
     while (window.isOpen()) // Главный цикл
     {
@@ -155,7 +207,7 @@ int main() {
 
         switch (module) {
         case 0:
-            menu(window, font); // Рисуем главное меню
+            menu(window, font, mouse_pos); // Рисуем главное меню
             break;
         case 1:
             runModule1();
