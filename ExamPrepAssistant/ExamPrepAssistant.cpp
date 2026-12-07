@@ -129,7 +129,7 @@ std::string aside(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_
     window.draw(module4);
     window.draw(info);
 
-    //Обработка событий
+    // Обработка событий
     if (module0_button.getGlobalBounds().contains(mouse_pos)) return "module0";
     else if (module1_button.getGlobalBounds().contains(mouse_pos)) return "module1";
     else if (module2_button.getGlobalBounds().contains(mouse_pos)) return "module2";
@@ -194,7 +194,7 @@ int main() {
             if (event->is<sf::Event::Closed>()) // Обработка выключения программы
                 window.close();
             
-            if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>(); mouse && mouse->button == sf::Mouse::Button::Left) { //Проверяет нажатие ЛКМ
+            if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>(); mouse && mouse->button == sf::Mouse::Button::Left) { // Проверяет нажатие ЛКМ
                 if (button_name == "module0") module = 0;
                 else if (button_name == "module1") module = 1;
                 else if (button_name == "module2") module = 2;
@@ -223,6 +223,6 @@ int main() {
             break;
         }
 
-        window.display();// Отображает примененные изменения
+        window.display(); // Отображает примененные изменения
     }
 }
