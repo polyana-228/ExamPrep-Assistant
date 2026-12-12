@@ -182,7 +182,7 @@ int main() {
     sf::Font font("segoeui.ttf"); // Инициализация шрифта
 
     std::string button_name = ""; // Мы будем проверять нажата ли n-ная по имени кнопки
-
+    std::string action_name = ""; // Будем передавать в функции что делать
 
     while (window.isOpen()) // Главный цикл
     {
@@ -210,7 +210,7 @@ int main() {
             menu(window, font, mouse_pos); // Рисуем главное меню
             break;
         case 1:
-            runModule1();
+            button_name = runModule1(window, font, mouse_pos, button_name, action_name);
             break;
         case 2:
             runModule2();
