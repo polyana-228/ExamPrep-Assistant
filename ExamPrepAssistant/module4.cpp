@@ -153,7 +153,7 @@ void handleModule4Event(const std::optional<sf::Event>& event, sf::Vector2f& mou
                     file << static_cast<char>(utf8[i]);
                 }
                 file.close();
-                note_status = L"сохранено в note.txt";
+                note_status = L"сохранено ";
             }
             else {
                 note_status = L"ошибка сохранения";
@@ -287,7 +287,7 @@ void runModule4(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_po
     window.draw(btn_save);
 
     sf::Text text_save(font);
-    text_save.setString(L"сохранить (.txt)");
+    text_save.setString(L"сохранить");
     text_save.setCharacterSize(16);
     text_save.setStyle(sf::Text::Bold);
     text_save.setFillColor(sf::Color::White);
@@ -298,3 +298,113 @@ void runModule4(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_po
     sf::RectangleShape btn_load({ 235.f, 48.f });
     btn_load.setPosition({ 670.f, 920.f });
     if (btn_load.getGlobalBounds().contains(mouse_pos)) btn_load.setFillColor(sf::Color(229, 231, 235));
+    else btn_load.setFillColor(sf::Color(243, 244, 246));
+    btn_load.setOutlineThickness(1.f);
+    btn_load.setOutlineColor(sf::Color(209, 213, 219));
+    window.draw(btn_load);
+
+    sf::Text text_load(font);
+    text_load.setString(L"открыть ");
+    text_load.setCharacterSize(16);
+    text_load.setStyle(sf::Text::Bold);
+    text_load.setFillColor(sf::Color(31, 41, 55));
+    text_load.setPosition({ 715.f, 933.f });
+    window.draw(text_load);
+
+    // кнопка очистить
+    sf::RectangleShape btn_clear({ 145.f, 48.f });
+    btn_clear.setPosition({ 920.f, 920.f });
+    if (btn_clear.getGlobalBounds().contains(mouse_pos)) btn_clear.setFillColor(sf::Color(254, 202, 202));
+    else btn_clear.setFillColor(sf::Color(254, 226, 226));
+    window.draw(btn_clear);
+
+    sf::Text text_clear(font);
+    text_clear.setString(L"очистить");
+    text_clear.setCharacterSize(16);
+    text_clear.setStyle(sf::Text::Bold);
+    text_clear.setFillColor(sf::Color(185, 28, 28));
+    text_clear.setPosition({ 952.f, 933.f });
+    window.draw(text_clear);
+
+    // правая карточка: инженерный калькулятор
+    sf::RectangleShape right_card({ 720.f, 900.f });
+    right_card.setFillColor(sf::Color::White);
+    right_card.setPosition({ 1160.f, 100.f });
+    window.draw(right_card);
+
+    sf::Text right_title(font);
+    right_title.setString(L"инженерный калькулятор");
+    right_title.setCharacterSize(22);
+    right_title.setStyle(sf::Text::Bold);
+    right_title.setFillColor(sf::Color::Black);
+    right_title.setPosition({ 1190.f, 125.f });
+    window.draw(right_title);
+
+    // экран калькулятора
+    sf::RectangleShape calc_box({ 659.f, 95.f });
+    calc_box.setPosition({ 1190.f, 190.f });
+    calc_box.setFillColor(sf::Color(249, 250, 251));
+    calc_box.setOutlineThickness(2.f);
+    calc_box.setOutlineColor(sf::Color(209, 213, 219));
+    window.draw(calc_box);
+
+    sf::Text display_text(font);
+    display_text.setString(calc_display);
+    display_text.setCharacterSize(36);
+    display_text.setStyle(sf::Text::Bold);
+    display_text.setFillColor(sf::Color::Black);
+    sf::FloatRect disp_bounds = display_text.getLocalBounds();
+    display_text.setPosition({ 1825.f - disp_bounds.size.x, 215.f });
+    window.draw(display_text);
+
+    // сетка кнопок калькулятора
+    std::string names[6][4] = {
+        { "sin", "cos", "sqrt", "C" },
+        { "x^2", "ln", "pi", "<-" },
+        { "7", "8", "9", "/" },
+        { "4", "5", "6", "*" },
+        { "1", "2", "3", "-" },
+        { "0", ".", "=", "+" }
+    };
+
+    for (int r = 0; r < 6; r++) {
+        for (int c = 0; c < 4; c++) {
+            sf::RectangleShape b({ 155.f, 95.f });
+            b.setPosition({ 1190.f + c * 168.f, 310.f + r * 108.f });
+            bool hovered = b.getGlobalBounds().contains(mouse_pos);
+
+            if (names[r][c] == "=") {
+                b.setFillColor(hovered ? sf::Color(29, 78, 216) : sf::Color(37, 99, 235));
+            }
+            else if (names[r][c] == "C" || names[r][c] == "<-") {
+                b.setFillColor(hovered ? sf::Color(254, 202, 202) : sf::Color(254, 226, 226));
+            }
+            else if (r < 2 || c == 3) {
+                b.setFillColor(hovered ? sf::Color(229, 231, 235) : sf::Color(243, 244, 246));
+            }
+            else {
+                b.setFillColor(hovered ? sf::Color(243, 244, 246) : sf::Color::White);
+            }
+
+            b.setOutlineThickness(1.f);
+            b.setOutlineColor(sf::Color(209, 213, 219));
+            window.draw(b);
+
+            sf::Text btn_label(font);
+            btn_label.setString(names[r][c]);
+            btn_label.setCharacterSize(22);
+            btn_label.setStyle(sf::Text::Bold);
+
+            if (names[r][c] == "=") btn_label.setFillColor(sf::Color::White);
+            else if (names[r][c] == "C" || names[r][c] == "<-") btn_label.setFillColor(sf::Color(185, 28, 28));
+            else btn_label.setFillColor(sf::Color(31, 41, 55));
+
+            sf::FloatRect lbl_bounds = btn_label.getLocalBounds();
+            btn_label.setPosition({
+                1190.f + c * 168.f + (155.f - lbl_bounds.size.x) / 2.f - lbl_bounds.position.x,
+                310.f + r * 108.f + (95.f - lbl_bounds.size.y) / 2.f - lbl_bounds.position.y
+                });
+            window.draw(btn_label);
+        }
+    }
+}
