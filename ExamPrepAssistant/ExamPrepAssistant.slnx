@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="ExamPrepAssistant.vcxproj" />
+  <Project Path="ExamPrepAssistant.vcxproj" Id="569ea3fc-d77a-4913-855a-e0fb3d66ea36" />
 </Solution>

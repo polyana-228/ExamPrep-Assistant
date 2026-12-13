@@ -172,6 +172,40 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
     window.draw(mini_module2);
     window.draw(mini_module3);
     window.draw(mini_module4);
+    //содержимое 4 мини-модуля (правый нижний блок)
+    sf::Text m4_title(font);
+    m4_title.setString(L"Конспекты и калькулятор ");
+    m4_title.setCharacterSize(22);
+    m4_title.setStyle(sf::Text::Bold);
+    m4_title.setFillColor(sf::Color(17, 24, 39));
+    m4_title.setPosition({ 1150.f, 535.f });
+
+    sf::Text m4_desc(font);
+    m4_desc.setString(
+        L" блокнот для записи экзаменационных билетов и формул\n"
+        L" инженерный калькулятор"
+    );
+    m4_desc.setCharacterSize(17);
+    m4_desc.setLineSpacing(1.5f);
+    m4_desc.setFillColor(sf::Color(75, 85, 99));
+    m4_desc.setPosition({ 1150.f, 590.f });
+
+    // Плашка-подсказка снизу карточки
+    sf::RectangleShape m4_badge({ 580.f, 46.f });
+    m4_badge.setPosition({ 1150.f, 795.f });
+    m4_badge.setFillColor(sf::Color(243, 244, 246));
+
+    sf::Text m4_badge_text(font);
+    m4_badge_text.setString(L"откройте «Конспекты и конвертер» в меню слева для работы");
+    m4_badge_text.setCharacterSize(16);
+    m4_badge_text.setFillColor(sf::Color(37, 99, 235));
+    m4_badge_text.setPosition({ 1168.f, 807.f });
+
+    window.draw(m4_title);
+    window.draw(m4_desc);
+    window.draw(m4_badge);
+    window.draw(m4_badge_text);
+
 }
 
 int main() {
@@ -201,6 +235,7 @@ int main() {
                 else if (button_name == "module3") module = 3;
                 else if (button_name == "module4") module = 4;
             }
+            if (module == 4) handleModule4Event(event, mouse_pos);
         }
 
         button_name = aside(window, font, mouse_pos, module); // Первым делом рисуем aside т.к. его мы будем использовать для навигации в каждом модуле
@@ -219,8 +254,8 @@ int main() {
             runModule3();
             break;
         case 4:
-            runModule4();
-            break;
+            runModule4(window, font, mouse_pos);
+             break;
         }
 
         window.display(); // Отображает примененные изменения
