@@ -162,6 +162,7 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
     mini_module3.setFillColor(sf::Color::White);
     mini_module3.setPosition({ 440, 510 });
 
+
     // Фон 4 мини-модуля
     sf::RectangleShape mini_module4({ 640, 360 });
     mini_module4.setFillColor(sf::Color::White);
@@ -172,6 +173,105 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
     window.draw(mini_module2);
     window.draw(mini_module3);
     window.draw(mini_module4);
+    // содержимое 1 мини-модуля (левый верхний блок)
+    sf::Text m1_title(font);
+    m1_title.setString(L"Задачи и напоминания");
+    m1_title.setCharacterSize(22);
+    m1_title.setStyle(sf::Text::Bold);
+    m1_title.setFillColor(sf::Color(17, 24, 39));
+    m1_title.setPosition({ 470.f, 135.f });
+
+    sf::Text m1_desc(font);
+    m1_desc.setString(
+        L" план подготовки к сессии и выбор даты задач\n"
+        L" контекстные напоминания перед экзаменом"
+    );
+    m1_desc.setCharacterSize(17);
+    m1_desc.setLineSpacing(1.5f);
+    m1_desc.setFillColor(sf::Color(75, 85, 99));
+    m1_desc.setPosition({ 470.f, 190.f });
+
+    sf::RectangleShape m1_badge({ 580.f, 46.f });
+    m1_badge.setPosition({ 470.f, 395.f });
+    m1_badge.setFillColor(sf::Color(243, 244, 246));
+
+    sf::Text m1_badge_text(font);
+    m1_badge_text.setString(L"откройте «Задачи и напоминания» в меню слева для работы");
+    m1_badge_text.setCharacterSize(16);
+    m1_badge_text.setFillColor(sf::Color(37, 99, 235));
+    m1_badge_text.setPosition({ 488.f, 407.f });
+
+    window.draw(m1_title);
+    window.draw(m1_desc);
+    window.draw(m1_badge);
+    window.draw(m1_badge_text);
+    // содержимое 2 мини-модуля (правый верхний блок)
+    sf::Text m2_title(font);
+    m2_title.setString(L"Календарь и таймер");
+    m2_title.setCharacterSize(22);
+    m2_title.setStyle(sf::Text::Bold);
+    m2_title.setFillColor(sf::Color(17, 24, 39));
+    m2_title.setPosition({ 1150.f, 135.f });
+
+    sf::Text m2_desc(font);
+    m2_desc.setString(
+        L" анализатор даты и задачи из Модуля 1 на выбранный день\n"
+        L" таймер фокусировки (Pomodoro)"
+    );
+    m2_desc.setCharacterSize(17);
+    m2_desc.setLineSpacing(1.5f);
+    m2_desc.setFillColor(sf::Color(75, 85, 99));
+    m2_desc.setPosition({ 1150.f, 190.f });
+
+    sf::RectangleShape m2_badge({ 580.f, 46.f });
+    m2_badge.setPosition({ 1150.f, 395.f });
+    m2_badge.setFillColor(sf::Color(243, 244, 246));
+
+    sf::Text m2_badge_text(font);
+    m2_badge_text.setString(L"откройте «Календарь и таймер» в меню слева для работы");
+    m2_badge_text.setCharacterSize(16);
+    m2_badge_text.setFillColor(sf::Color(37, 99, 235));
+    m2_badge_text.setPosition({ 1168.f, 407.f });
+
+    window.draw(m2_title);
+    window.draw(m2_desc);
+    window.draw(m2_badge);
+    window.draw(m2_badge_text);
+
+
+    // содержимое 3 мини-модуля (левый нижний блок)
+    sf::Text m3_title(font);
+    m3_title.setString(L"Расписание и группа");
+    m3_title.setCharacterSize(22);
+    m3_title.setStyle(sf::Text::Bold);
+    m3_title.setFillColor(sf::Color(17, 24, 39));
+    m3_title.setPosition({ 470.f, 535.f });
+
+    sf::Text m3_desc(font);
+    m3_desc.setString(
+        L" расписание занятий и экзаменов по дням недели\n"
+        L" список группы и очередь на защиту ЛР"
+    );
+    m3_desc.setCharacterSize(17);
+    m3_desc.setLineSpacing(1.5f);
+    m3_desc.setFillColor(sf::Color(75, 85, 99));
+    m3_desc.setPosition({ 470.f, 590.f });
+
+    sf::RectangleShape m3_badge({ 580.f, 46.f });
+    m3_badge.setPosition({ 470.f, 795.f });
+    m3_badge.setFillColor(sf::Color(243, 244, 246));
+
+    sf::Text m3_badge_text(font);
+    m3_badge_text.setString(L"откройте «Расписание и группа» в меню слева для работы");
+    m3_badge_text.setCharacterSize(16);
+    m3_badge_text.setFillColor(sf::Color(37, 99, 235));
+    m3_badge_text.setPosition({ 488.f, 807.f });
+
+    window.draw(m3_title);
+    window.draw(m3_desc);
+    window.draw(m3_badge);
+    window.draw(m3_badge_text);
+
     //содержимое 4 мини-модуля (правый нижний блок)
     sf::Text m4_title(font);
     m4_title.setString(L"Конспекты и калькулятор ");
@@ -222,40 +322,49 @@ int main() {
     {
         // Позиция мыши (mapPixelToCoords нужен, если мы будем менять размер окна в ходе выполнения программы)
         sf::Vector2f mouse_pos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+        action_name = ""; // сбрасываем действие перед проверкой событий
 
         while (const std::optional event = window.pollEvent()) // Обработка событий (клики, нажатия на кнопки клавиатуры)
         {
             if (event->is<sf::Event::Closed>()) // Обработка выключения программы
                 window.close();
-            
-            if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>(); mouse && mouse->button == sf::Mouse::Button::Left) { // Проверяет нажатие ЛКМ
+
+            if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>(); mouse && mouse->button == sf::Mouse::Button::Left) { // Проверяем нажатие ЛКМ
+                action_name = button_name; // передаем имя нажатой кнопки в модули
+
                 if (button_name == "module0") module = 0;
                 else if (button_name == "module1") module = 1;
                 else if (button_name == "module2") module = 2;
                 else if (button_name == "module3") module = 3;
                 else if (button_name == "module4") module = 4;
             }
+            if (module == 1) handleModule1Event(event, mouse_pos);
+            if (module == 2) handleModule2Event(event, mouse_pos);
+            if (module == 3) handleModule3Event(event, mouse_pos);
             if (module == 4) handleModule4Event(event, mouse_pos);
         }
 
         button_name = aside(window, font, mouse_pos, module); // Первым делом рисуем aside т.к. его мы будем использовать для навигации в каждом модуле
 
+        std::string mod_btn = "";
         switch (module) {
         case 0:
             menu(window, font, mouse_pos); // Рисуем главное меню
             break;
         case 1:
-            button_name = runModule1(window, font, mouse_pos, button_name, action_name);
+            mod_btn = runModule1(window, font, mouse_pos, button_name, action_name);
+            if (!mod_btn.empty()) button_name = mod_btn;
             break;
         case 2:
-            runModule2();
+            mod_btn = runModule2(window, font, mouse_pos, button_name, action_name);
+            if (!mod_btn.empty()) button_name = mod_btn;
             break;
         case 3:
-            runModule3();
+            runModule3(window, font, mouse_pos);
             break;
         case 4:
             runModule4(window, font, mouse_pos);
-             break;
+            break;
         }
 
         window.display(); // Отображает примененные изменения
