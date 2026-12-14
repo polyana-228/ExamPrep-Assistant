@@ -279,7 +279,7 @@ std::string runModule2(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& m
         shown++;
     }
     if (shown == 0) {
-        sf::Text empty_txt(font, L"На эту дату задач нет. Добавьте их в Модуле 1.", 16);
+        sf::Text empty_txt(font, L"На эту дату задач нет. ", 16);
         empty_txt.setFillColor(sf::Color(156, 163, 175));
         empty_txt.setPosition({ 470.f, 565.f });
         window.draw(empty_txt);

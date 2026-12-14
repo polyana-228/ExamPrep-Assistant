@@ -52,7 +52,7 @@ std::string aside(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_
 
     // Задачи и напоминания
     sf::Text module0(font);
-    module0.setString(L"Обзор дня");
+    module0.setString(L"Обзор модулей");
     module0.setCharacterSize(18);
     module0.setFillColor(sf::Color::Black);
     if(module == 0) module0.setStyle(sf::Text::Bold);
@@ -183,8 +183,8 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
 
     sf::Text m1_desc(font);
     m1_desc.setString(
-        L" план подготовки к сессии и выбор даты задач\n"
-        L" контекстные напоминания перед экзаменом"
+        L" План подготовки к сессии и выбор даты задач\n"
+        L" Контекстные напоминания перед экзаменом"
     );
     m1_desc.setCharacterSize(17);
     m1_desc.setLineSpacing(1.5f);
@@ -196,7 +196,7 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
     m1_badge.setFillColor(sf::Color(243, 244, 246));
 
     sf::Text m1_badge_text(font);
-    m1_badge_text.setString(L"откройте «Задачи и напоминания» в меню слева для работы");
+    m1_badge_text.setString(L"Откройте «Задачи и напоминания» в меню слева для работы");
     m1_badge_text.setCharacterSize(16);
     m1_badge_text.setFillColor(sf::Color(37, 99, 235));
     m1_badge_text.setPosition({ 488.f, 407.f });
@@ -215,8 +215,8 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
 
     sf::Text m2_desc(font);
     m2_desc.setString(
-        L" анализатор даты и задачи из Модуля 1 на выбранный день\n"
-        L" таймер фокусировки (Pomodoro)"
+        L" Анализатор даты и задачи из Модуля 1 на выбранный день\n"
+        L" Таймер фокусировки (Pomodoro)"
     );
     m2_desc.setCharacterSize(17);
     m2_desc.setLineSpacing(1.5f);
@@ -228,7 +228,7 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
     m2_badge.setFillColor(sf::Color(243, 244, 246));
 
     sf::Text m2_badge_text(font);
-    m2_badge_text.setString(L"откройте «Календарь и таймер» в меню слева для работы");
+    m2_badge_text.setString(L"Откройте «Календарь и таймер» в меню слева для работы");
     m2_badge_text.setCharacterSize(16);
     m2_badge_text.setFillColor(sf::Color(37, 99, 235));
     m2_badge_text.setPosition({ 1168.f, 407.f });
@@ -249,8 +249,8 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
 
     sf::Text m3_desc(font);
     m3_desc.setString(
-        L" расписание занятий и экзаменов по дням недели\n"
-        L" список группы и очередь на защиту ЛР"
+        L" Расписание занятий и экзаменов по дням недели\n"
+        L" Список группы и очередь на защиту ЛР"
     );
     m3_desc.setCharacterSize(17);
     m3_desc.setLineSpacing(1.5f);
@@ -262,7 +262,7 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
     m3_badge.setFillColor(sf::Color(243, 244, 246));
 
     sf::Text m3_badge_text(font);
-    m3_badge_text.setString(L"откройте «Расписание и группа» в меню слева для работы");
+    m3_badge_text.setString(L"Откройте «Расписание и группа» в меню слева для работы");
     m3_badge_text.setCharacterSize(16);
     m3_badge_text.setFillColor(sf::Color(37, 99, 235));
     m3_badge_text.setPosition({ 488.f, 807.f });
@@ -282,8 +282,8 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
 
     sf::Text m4_desc(font);
     m4_desc.setString(
-        L" блокнот для записи экзаменационных билетов и формул\n"
-        L" инженерный калькулятор"
+        L" Блокнот для записи экзаменационных билетов и формул\n"
+        L" Инженерный калькулятор"
     );
     m4_desc.setCharacterSize(17);
     m4_desc.setLineSpacing(1.5f);
@@ -296,7 +296,7 @@ void menu(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& mouse_pos) {
     m4_badge.setFillColor(sf::Color(243, 244, 246));
 
     sf::Text m4_badge_text(font);
-    m4_badge_text.setString(L"откройте «Конспекты и конвертер» в меню слева для работы");
+    m4_badge_text.setString(L"Откройте «Конспекты и конвертер» в меню слева для работы");
     m4_badge_text.setCharacterSize(16);
     m4_badge_text.setFillColor(sf::Color(37, 99, 235));
     m4_badge_text.setPosition({ 1168.f, 807.f });
