@@ -74,7 +74,7 @@ std::string runModule2(sf::RenderWindow& window, sf::Font& font, sf::Vector2f& m
 
     // чтение задач из общего файла 1-го модуля
     std::vector<std::string> tasks;
-    std::ifstream in("tasks");
+    std::ifstream in("tasks.txt");
     if (in.is_open()) {
         std::string line;
         while (std::getline(in, line)) {
